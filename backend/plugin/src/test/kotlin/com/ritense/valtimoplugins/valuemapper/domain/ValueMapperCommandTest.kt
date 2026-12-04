@@ -16,12 +16,12 @@
 
 package com.ritense.valtimoplugins.valuemapper.domain
 
-import com.fasterxml.jackson.databind.node.JsonNodeType
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
 import org.mockito.junit.jupiter.MockitoExtension
+import tools.jackson.databind.node.JsonNodeType
 
 @ExtendWith(MockitoExtension::class)
 class ValueMapperCommandTest {

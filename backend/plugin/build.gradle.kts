@@ -52,6 +52,7 @@ dependencies {
     testImplementation("com.ritense.valtimo:test-utils-common")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-cache")
 
     testImplementation("org.postgresql:postgresql")
 

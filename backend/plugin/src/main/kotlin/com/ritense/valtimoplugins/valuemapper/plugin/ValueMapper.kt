@@ -16,14 +16,6 @@
 
 package com.ritense.valtimoplugins.valuemapper.plugin
 
-import com.fasterxml.jackson.core.JsonPointer
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ArrayNode
-import com.fasterxml.jackson.databind.node.JsonNodeType
-import com.fasterxml.jackson.databind.node.MissingNode
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.databind.node.ValueNode
-import com.fasterxml.jackson.module.kotlin.convertValue
 import com.ritense.authorization.AuthorizationContext
 import com.ritense.document.domain.Document
 import com.ritense.document.service.DocumentService
@@ -38,6 +30,14 @@ import com.ritense.valtimoplugins.valuemapper.processor.SpelExpressionProcessor
 import com.ritense.valtimoplugins.valuemapper.service.ValueMapperTemplateService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.stereotype.Service
+import tools.jackson.core.JsonPointer
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ArrayNode
+import tools.jackson.databind.node.JsonNodeType
+import tools.jackson.databind.node.MissingNode
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.databind.node.ValueNode
+import tools.jackson.module.kotlin.convertValue
 
 @Service
 open class ValueMapper(
