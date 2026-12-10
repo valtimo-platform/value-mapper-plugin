@@ -19,29 +19,29 @@ package com.ritense.valtimoplugins.valuemapper.security
 import com.ritense.valtimo.contract.authentication.AuthoritiesConstants.ADMIN
 import com.ritense.valtimo.contract.security.config.HttpConfigurerConfigurationException
 import com.ritense.valtimo.contract.security.config.HttpSecurityConfigurer
-import com.ritense.valtimo.contract.security.matcher.SecurityRequestMatchers.antMatcher
 import org.springframework.http.HttpMethod.DELETE
 import org.springframework.http.HttpMethod.GET
 import org.springframework.http.HttpMethod.POST
 import org.springframework.http.HttpMethod.PUT
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher.pathPattern
 
 class ValueMapperHttpSecurityConfigurer : HttpSecurityConfigurer {
     override fun configure(http: HttpSecurity) {
         try {
             http.authorizeHttpRequests { requests ->
                 requests
-                    .requestMatchers(antMatcher(GET, "/api/management/v1/value-mapper/definitions"))
+                    .requestMatchers(pathPattern(GET, "/api/management/v1/value-mapper/definitions"))
                     .hasAuthority(ADMIN)
-                    .requestMatchers(antMatcher(GET, "/api/management/v1/value-mapper/definitionsPage"))
+                    .requestMatchers(pathPattern(GET, "/api/management/v1/value-mapper/definitionsPage"))
                     .hasAuthority(ADMIN)
-                    .requestMatchers(antMatcher(GET, "/api/management/v1/value-mapper/definitions/{key}"))
+                    .requestMatchers(pathPattern(GET, "/api/management/v1/value-mapper/definitions/{key}"))
                     .hasAuthority(ADMIN)
-                    .requestMatchers(antMatcher(POST, "/api/management/v1/value-mapper/definitions"))
+                    .requestMatchers(pathPattern(POST, "/api/management/v1/value-mapper/definitions"))
                     .hasAuthority(ADMIN)
-                    .requestMatchers(antMatcher(PUT, "/api/management/v1/value-mapper/definitions/{key}"))
+                    .requestMatchers(pathPattern(PUT, "/api/management/v1/value-mapper/definitions/{key}"))
                     .hasAuthority(ADMIN)
-                    .requestMatchers(antMatcher(DELETE, "/api/management/v1/value-mapper/definitions"))
+                    .requestMatchers(pathPattern(DELETE, "/api/management/v1/value-mapper/definitions"))
                     .hasAuthority(ADMIN)
             }
         } catch (e: Exception) {
