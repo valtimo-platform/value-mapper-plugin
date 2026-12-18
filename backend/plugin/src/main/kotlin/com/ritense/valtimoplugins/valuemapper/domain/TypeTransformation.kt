@@ -16,10 +16,10 @@
 
 package com.ritense.valtimoplugins.valuemapper.domain
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.JsonNodeType
 import com.ritense.valtimo.contract.json.MapperSingleton
 import io.github.oshai.kotlinlogging.KotlinLogging
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.JsonNodeType
 
 data class TypeTransformation(
     private val whenType: JsonNodeType,

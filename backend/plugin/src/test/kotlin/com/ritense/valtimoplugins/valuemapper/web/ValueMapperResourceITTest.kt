@@ -16,7 +16,7 @@
 
 package com.ritense.valtimoplugins.valuemapper.web
 
-import com.fasterxml.jackson.databind.ObjectMapper
+import com.ritense.valtimo.contract.json.ValtimoJacksonAutoConfiguration
 import com.ritense.valtimoplugins.valuemapper.domain.ValueMapperTemplate
 import com.ritense.valtimoplugins.valuemapper.security.ValueMapperHttpSecurityConfigurer
 import com.ritense.valtimoplugins.valuemapper.service.ValueMapperLoadingService
@@ -27,8 +27,8 @@ import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.whenever
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest
-import org.springframework.boot.test.mock.mockito.MockBean
+import org.springframework.boot.autoconfigure.ImportAutoConfiguration
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.data.domain.PageImpl
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Pageable
@@ -37,15 +37,19 @@ import org.springframework.security.test.context.support.WithAnonymousUser
 import org.springframework.security.test.context.support.WithMockUser
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf
 import org.springframework.test.context.ContextConfiguration
+import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.web.client.match.MockRestRequestMatchers.content
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.delete
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
 import org.springframework.test.web.servlet.put
+import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 
 @WebMvcTest
+// Adds the Jackson modules; Valtimo turns off find-and-add-modules
+@ImportAutoConfiguration(ValtimoJacksonAutoConfiguration::class)
 @ContextConfiguration(
     classes = [
         ValueMapperLoadingService::class,
@@ -56,10 +60,10 @@ import java.util.UUID
 )
 @WithMockUser(roles = ["ADMIN"])
 class ValueMapperResourceITTest {
-    @MockBean
+    @MockitoBean
     lateinit var templateService: ValueMapperTemplateService
 
-    @MockBean
+    @MockitoBean
     lateinit var loadingService: ValueMapperLoadingService
 
     @Autowired
@@ -101,14 +105,11 @@ class ValueMapperResourceITTest {
                 content { contentType(MediaType.APPLICATION_JSON) }
                 content {
                     json(
+                        // Valtimo's PageSerializer shape
                         "{\"content\":[{\"key\":\"def1\",\"readOnly\":false}," +
                             "{\"key\":\"def2\",\"readOnly\":false}]," +
-                            "\"pageable\":{\"pageNumber\":0,\"pageSize\":2," +
-                            "\"sort\":{\"empty\":true,\"sorted\":false,\"unsorted\":true}," +
-                            "\"offset\":0,\"paged\":true,\"unpaged\":false},\"last\":false," +
-                            "\"totalPages\":5,\"totalElements\":10,\"first\":true,\"size\":2," +
-                            "\"number\":0,\"sort\":{\"empty\":true,\"sorted\":false,\"unsorted\":true}," +
-                            "\"numberOfElements\":2,\"empty\":false}",
+                            "\"last\":false,\"totalPages\":5,\"totalElements\":10,\"first\":true,\"size\":2," +
+                            "\"number\":0,\"sort\":[],\"numberOfElements\":2}",
                     )
                 }
             }

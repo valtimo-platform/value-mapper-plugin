@@ -16,9 +16,9 @@
 
 package com.ritense.valtimoplugins.valuemapper.domain
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.module.kotlin.convertValue
 import com.ritense.valtimo.contract.json.MapperSingleton
+import tools.jackson.databind.JsonNode
+import tools.jackson.module.kotlin.convertValue
 
 data class CopyTransformation(
     private val `when`: Any,

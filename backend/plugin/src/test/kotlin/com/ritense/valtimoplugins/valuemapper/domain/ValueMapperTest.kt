@@ -16,13 +16,9 @@
 
 package com.ritense.valtimoplugins.valuemapper.domain
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.convertValue
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
-import com.fasterxml.jackson.module.kotlin.readValue
 import com.ritense.document.domain.Document
 import com.ritense.document.service.DocumentService
+import com.ritense.valtimo.contract.json.textOrNull
 import com.ritense.valtimoplugins.valuemapper.exception.ValueMapperCommandException
 import com.ritense.valtimoplugins.valuemapper.plugin.ValueMapper
 import com.ritense.valtimoplugins.valuemapper.service.ValueMapperTemplateService
@@ -41,6 +37,11 @@ import org.mockito.kotlin.eq
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.module.kotlin.convertValue
+import tools.jackson.module.kotlin.jacksonObjectMapper
+import tools.jackson.module.kotlin.readValue
 import kotlin.test.assertEquals
 
 @ExtendWith(MockitoExtension::class)
@@ -130,7 +131,7 @@ class ValueMapperTest {
             )
 
         // then
-        assertTrue(mappingResult.at("/contacts/communicationChannel").isTextual)
+        assertTrue(mappingResult.at("/contacts/communicationChannel").isString)
         assertEquals("LETTER", mappingResult.at("/contacts/communicationChannel").textValue())
     }
 
@@ -152,7 +153,7 @@ class ValueMapperTest {
             )
 
         // then
-        assertTrue(mappingResult.at("/contacts/communicationChannel").isTextual)
+        assertTrue(mappingResult.at("/contacts/communicationChannel").isString)
         assertEquals("LETTER", mappingResult.at("/contacts/communicationChannel").textValue())
     }
 
@@ -181,7 +182,7 @@ class ValueMapperTest {
             )
 
         // then
-        assertTrue(mappingResult.at("/contacts/communicationChannel").isTextual)
+        assertTrue(mappingResult.at("/contacts/communicationChannel").isString)
         assertEquals("LETTER", mappingResult.at("/contacts/communicationChannel").textValue())
     }
 
@@ -215,7 +216,7 @@ class ValueMapperTest {
             )
 
         // then
-        assertTrue(mappingResult.at("/persoon/voornaam").isTextual)
+        assertTrue(mappingResult.at("/persoon/voornaam").isString)
         assertTrue(mappingResult.at("/persoon/tussenvoegsel").isMissingNode)
         assertTrue(mappingResult.at("/contactgegevens").isArray)
         assertEquals(1, mappingResult.at("/contactgegevens").size())
@@ -354,8 +355,8 @@ class ValueMapperTest {
         assert(mappingResult.at("/aanvraagTypes").size() == 1)
         assertEquals(mappingResult.at("/aanvraagTypes/0/code").textValue(), "NORMAL")
         assertEquals(mappingResult.at("/aanvraagTypes/0/value").textValue(), "This is a normal request")
-        Assertions.assertNull(mappingResult.at("/aanvraagTypes/1/code").textValue())
-        Assertions.assertNull(mappingResult.at("/aanvraagTypes/1/value").textValue())
+        Assertions.assertNull(mappingResult.at("/aanvraagTypes/1/code").textOrNull())
+        Assertions.assertNull(mappingResult.at("/aanvraagTypes/1/value").textOrNull())
     }
 
     @Test
@@ -611,9 +612,9 @@ class ValueMapperTest {
         assert(mappingResult.at("/adres/huisnummer").isInt)
         assert(mappingResult.at("/adres/hasSauna").isBoolean)
         assertEquals(true, mappingResult.at("/adres/hasSauna").booleanValue())
-        assert(mappingResult.at("/adres/unlocked").isTextual)
+        assert(mappingResult.at("/adres/unlocked").isString)
         assertEquals("false", mappingResult.at("/adres/unlocked").textValue())
-        assert(mappingResult.at("/adres/value").isTextual)
+        assert(mappingResult.at("/adres/value").isString)
         assertEquals("312330", mappingResult.at("/adres/value").textValue())
     }
 

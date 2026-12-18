@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.valuemapper.service
 
-import com.fasterxml.jackson.module.kotlin.readValue
 import com.ritense.valtimo.contract.json.MapperSingleton
 import com.ritense.valtimoplugins.valuemapper.domain.ValueMapperDefinition
 import com.ritense.valtimoplugins.valuemapper.exception.ValueMapperDefinitionLoadingException
@@ -30,6 +29,7 @@ import org.springframework.core.io.Resource
 import org.springframework.core.io.ResourceLoader
 import org.springframework.core.io.support.ResourcePatternUtils
 import org.springframework.stereotype.Service
+import tools.jackson.module.kotlin.readValue
 import java.io.IOException
 
 @Transactional

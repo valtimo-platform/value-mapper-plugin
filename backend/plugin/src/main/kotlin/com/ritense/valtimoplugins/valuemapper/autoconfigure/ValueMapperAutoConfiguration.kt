@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.valuemapper.autoconfigure
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.document.service.DocumentService
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimo.contract.config.LiquibaseMasterChangeLogLocation
@@ -29,7 +28,7 @@ import com.ritense.valtimoplugins.valuemapper.service.ValueMapperLoadingService
 import com.ritense.valtimoplugins.valuemapper.service.ValueMapperTemplateService
 import com.ritense.valtimoplugins.valuemapper.web.ValueMapperResource
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
-import org.springframework.boot.autoconfigure.domain.EntityScan
+import org.springframework.boot.persistence.autoconfigure.EntityScan
 import org.springframework.cache.annotation.EnableCaching
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -37,6 +36,7 @@ import org.springframework.core.Ordered.HIGHEST_PRECEDENCE
 import org.springframework.core.annotation.Order
 import org.springframework.core.io.ResourceLoader
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories
+import tools.jackson.databind.ObjectMapper
 
 @EnableJpaRepositories(basePackageClasses = [ValueMapperTemplateRepository::class])
 @EntityScan(basePackageClasses = [ValueMapperTemplate::class])
